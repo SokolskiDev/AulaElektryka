@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Aula_w_Elektryku.DayPage"
+             xmlns:local="clr-namespace:Aula_w_Elektryku"
+             NavigationPage.HasNavigationBar="False">
+    <ContentPage.Background>
+        <LinearGradientBrush EndPoint="1,1">
+            <GradientStop Color="{DynamicResource PrimaryBackground}"
+                          Offset="0.1" />
+            <GradientStop Color="{DynamicResource SecondaryBackground}"
+                          Offset="1.0" />
+        </LinearGradientBrush>
+    </ContentPage.Background>
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <OnPlatform x:Key="daySize"
+                        x:TypeArguments="x:Double">
+                <On Platform="Android" Value="24" />
+                <On Platform="WinUI" Value="48" />
+            </OnPlatform>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+    <ContentPage.Content>
+        <Grid RowDefinitions="Auto, *, Auto" ColumnDefinitions="*">
+
+            <Label Grid.Row="0"
+               x:Name="resDay"
+               TextColor="{DynamicResource FontColor}"
+               Text="{Binding ReservationDay}"
+               FontSize="{StaticResource daySize}"
+               HorizontalOptions="Center"
+               Margin="5" />
+
+            <CollectionView Grid.Row="1"
+                        x:Name="dayView"
+                        ItemsSource="{Binding Lessions}"
+                        SelectionChanged="dayView_SelectionChanged"
+                        SelectionMode="Single"
+                        HorizontalOptions="Fill"
+                        VerticalOptions="Fill">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border Stroke="Transparent">
+                            <Grid BackgroundColor="#55F5F5F5" Margin="10" Padding="10" HorizontalOptions="Fill">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="Auto" />
+                                </Grid.ColumnDefinitions>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition/>
+                                    <RowDefinition/>
+                                    <RowDefinition/>
+                                </Grid.RowDefinitions>
+
+                                <Label Grid.Column="0" 
+                               Text="{Binding LessionNumber}" 
+                               TextColor="{DynamicResource SecondaryFontColor}" 
+                               FontSize="Large" 
+                               VerticalOptions="Center" 
+                               Margin="15" />
+
+                                <StackLayout Grid.Column="1" 
+                                     Orientation="Horizontal" 
+                                     VerticalOptions="Center"
+                                     Spacing="5">
+                                    <Label Text="{Binding IsReserved}" 
+                                       TextColor="{DynamicResource FontColor}" 
+                                       FontSize="Medium" 
+                                       VerticalOptions="Center"/>
+                                    <Label Text="{Binding ReservationName}" 
+                                       TextColor="{DynamicResource FontColor}"  
+                                       FontSize="Medium" 
+                                       VerticalOptions="Center"/>
+                                </StackLayout>
+
+                                <!-- pusty Column 2 - elastyczna przestrzeń -->
+
+                                <StackLayout x:Name="stackEarly" 
+                                     Grid.Column="3" 
+                                     Orientation="Horizontal" 
+                                     VerticalOptions="Center" 
+                                     IsVisible="true"
+                                     Spacing="5">
+                                    <Label x:Name="labelEarly" 
+                                       Text="{Binding EarlierEndLabel}" 
+                                       TextColor="{DynamicResource FontColor}" 
+                                       FontSize="Medium" 
+                                       VerticalOptions="Center"/>
+                                    <Label x:Name="labelEarlyTime" 
+                                       Text="{Binding EarlierEndLabelTime}" 
+                                       TextColor="{DynamicResource FontColor}" 
+                                       FontSize="Medium" 
+                                       VerticalOptions="Center"/>
+                                </StackLayout>
+
+                                <Label Grid.Column="4" 
+                                   Text="{Binding LessionTime}" 
+                                   TextColor="{DynamicResource FontColor}" 
+                                   FontSize="Large" 
+                                   VerticalOptions="Center" 
+                                   Margin="15,0" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <StackLayout Grid.Row="2" Orientation="Vertical" Padding="10" Spacing="10">
+                <Button x:Name="multi" 
+                    BackgroundColor="#95F5F5F5" 
+                    CornerRadius="10" 
+                    Text="Zarezerwuj więcej lekcji" 
+                    Padding="10" 
+                    Clicked="multi_Clicked" 
+                    FontSize="Medium" 
+                    TextColor="{DynamicResource CTAFontColor}" 
+                    FontAttributes="Bold" />
+                <Button x:Name="addLessions" 
+                    BackgroundColor="#95F5F5F5" 
+                    CornerRadius="10" 
+                    Text="Dodaj lekcje tego dnia" 
+                    Padding="10" 
+                    Clicked="addLessions_Clicked" 
+                    FontSize="Medium" 
+                    TextColor="{DynamicResource AdminBtnFontColor}" 
+                    FontAttributes="Bold"/>
+            </StackLayout>
+
+        </Grid>
+    </ContentPage.Content>
+
+</ContentPage>

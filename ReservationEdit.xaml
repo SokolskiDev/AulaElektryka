@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Aula_w_Elektryku.ReservationEdit"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:d="http://schemas.microsoft.com/dotnet/2021/maui/design"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    
+    SizeChanged="ContentPage_SizeChanged">
+    <ContentPage.Background>
+        <LinearGradientBrush EndPoint="1,1">
+            <GradientStop Color="{DynamicResource PrimaryBackground}"
+                      Offset="0.1" />
+            <GradientStop Color="{DynamicResource SecondaryBackground}"
+                      Offset="1.0" />
+
+        </LinearGradientBrush>
+    </ContentPage.Background>
+    <ScrollView>
+        <Grid Padding="20" x:Name="grid0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="1*"/>
+                <RowDefinition Height="1*"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="1*"/>
+                <RowDefinition Height="1*"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1*"/>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="1*"/>
+            </Grid.ColumnDefinitions>
+            <Label
+                x:Name="resDay"
+                FontAttributes="Bold"
+                FontSize="Large"
+                HorizontalOptions="Center"
+                FontFamily="Righteous"
+                Grid.Row="0" Grid.Column="1" TextColor="{DynamicResource FontColor}"/>
+            <Label
+                x:Name="status"
+                FontSize="14"
+                TextColor="Red"
+                HorizontalOptions="Center"
+                Grid.Row="1" Grid.Column="1"/>
+        <VerticalStackLayout x:Name="gridLayout" Padding="10" Spacing="5" Grid.Row="2" Grid.Column="{OnPlatform Default=1, Android=0}"  HorizontalOptions="Center">
+
+            <Picker
+                x:Name="temat"
+                Title="Wybierz temat rezerwacji:"
+                SelectedIndexChanged="temat_SelectedIndexChanged"
+                TitleColor="{DynamicResource FontColor}"
+                TextColor="{DynamicResource FontColor}"/>
+
+                <Label Text="Dodatkowe informacje:" TextColor="{DynamicResource FontColor}"/>
+            <Editor
+                x:Name="reservationDetails"
+                Placeholder="Wpisz dodatkowe informacje..."
+                TextChanged="reservationDetails_TextChanged"
+                TextColor="{DynamicResource FontColor}"
+                PlaceholderColor="{DynamicResource FontColor}"
+                AutoSize="TextChanges" />
+
+                <Label Text="Zasoby wymagane:" TextColor="{DynamicResource FontColor}"/>
+                <Grid ColumnDefinitions="Auto,Auto, *" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto"  RowSpacing="10" x:Name="gridMain">
+                    <CheckBox x:Name="isLights" Grid.Row="0" Grid.Column="0" Color="{DynamicResource CheckboxColor}"/>
+                    <Label x:Name="lbLights" Text="Oświetlenie sceniczne" Grid.Row="0" Grid.Column="1" VerticalOptions="Center" TextColor="{DynamicResource FontColor}"/>
+
+                    <CheckBox x:Name="isComputer" Grid.Row="1" Grid.Column="0" Color="{DynamicResource CheckboxColor}"/>
+                    <Label x:Name="lbLaptop" Text="Komputer / Laptop" Grid.Row="1" Grid.Column="1" VerticalOptions="Center" TextColor="{DynamicResource FontColor}"/>
+
+                    <CheckBox x:Name="isMusic" Grid.Row="2" Grid.Column="0" Color="{DynamicResource CheckboxColor}"/>
+                    <Label x:Name="lbMusic" Text="Nagłośnienie / Muzyka" Grid.Row="2" Grid.Column="1" VerticalOptions="Center" TextColor="{DynamicResource FontColor}"/>
+
+                    <CheckBox x:Name="isMicro" Grid.Row="3" Grid.Column="0" Color="{DynamicResource CheckboxColor}"/>
+                    <Label x:Name="lbMicro" Text="Mikrofony - ilość:" Grid.Row="3" Grid.Column="1" VerticalOptions="Center" TextColor="{DynamicResource FontColor}"/>
+                    <Picker
+                        Grid.Row="3" Grid.Column="2"
+                        x:Name="microCount"
+                        TextColor="{DynamicResource FontColor}">
+                        <Picker.Items>
+                            <x:String>0</x:String>
+                            <x:String>1</x:String>
+                            <x:String>2</x:String>
+                            <x:String>3</x:String>
+                            <x:String>4</x:String>
+                            <x:String>5</x:String>
+                        </Picker.Items>
+                    </Picker>
+                    <CheckBox x:Name="isEarlyReservationEnd" Color="{DynamicResource CheckboxColor}" Grid.Row="4" Grid.Column="0"/>
+                    <Label x:Name="lbEarlyEnd" TextColor="{DynamicResource FontColor}" Grid.Row="4" Grid.Column="1" Text="Zakończenie przed czasem" VerticalOptions="Center"/>
+
+                    <TimePicker x:Name="earlyTime" TextColor="{DynamicResource FontColor}" Grid.Column="2" Grid.Row="4" Format="HH:mm" Margin="20,0,0,0" VerticalOptions="Center"/>
+                </Grid>
+
+
+
+            <ActivityIndicator
+                x:Name="loading"
+                IsRunning="True"
+                IsVisible="False"
+                Color="Gray"
+                HorizontalOptions="Center" />
+
+
+            </VerticalStackLayout>
+
+            <HorizontalStackLayout Spacing="20" HorizontalOptions="Center" Grid.Row="4" Grid.Column="1">
+                <Button
+                    x:Name="saveBtn"
+                    Text="Zapisz"
+                    BackgroundColor="#4CAF50"
+                    TextColor="White"
+                    VerticalOptions="Center"
+                    Clicked="saveBtn_Clicked" />
+
+                <Button
+                    x:Name="deleteBtn"
+                    Text="Anuluj"
+                    BackgroundColor="#F44336"
+                    TextColor="White"
+                    VerticalOptions="Center"
+                    Clicked="deleteBtn_Clicked" />
+            </HorizontalStackLayout>
+        </Grid>
+    </ScrollView>
+</ContentPage>

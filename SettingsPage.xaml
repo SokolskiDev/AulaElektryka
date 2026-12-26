@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Aula_w_Elektryku.SettingsPage"
+             x:Name="settingspage"
+             NavigationPage.HasNavigationBar="False"
+             SizeChanged="ContentPage_SizeChanged">
+    <ContentPage.Background>
+        <LinearGradientBrush EndPoint="1,1">
+            <GradientStop Color="{DynamicResource PrimaryBackground}"
+                          Offset="0.1" />
+            <GradientStop Color="{DynamicResource SecondaryBackground}"
+                          Offset="1.0" />
+
+            <!--GradientStop Color="Orange"
+                          Offset="0.1" />
+            <GradientStop Color="SaddleBrown"
+                          Offset="1.0" />-->
+        </LinearGradientBrush>
+    </ContentPage.Background>
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <OnPlatform x:Key="fontsize"
+                        x:TypeArguments="x:Double">
+                <On Platform="Android" Value="15" />
+                <On Platform="WinUI" Value="25" />
+            </OnPlatform>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+    <ContentPage.Content>
+        <ScrollView>
+            <StackLayout>
+                <Label Text="Menu ustawień"
+           VerticalOptions="Start"
+           HorizontalOptions="Center"
+           FontSize="35"
+           Margin="10"
+           TextColor="{DynamicResource FontColor}" />
+
+                <Grid x:Name="GridUWP"
+          Margin="30"
+          RowSpacing="12"
+          ColumnSpacing="12">
+
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Jedna kolumna -->
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- MOTYW -->
+                    <Label x:Name="lbMotyw"
+               Grid.Row="0"
+               Text="Wybierz motyw"
+               TextColor="{DynamicResource FontColor}"
+               FontSize="{StaticResource fontsize}"
+               Margin="10,0"/>
+
+                    <Picker x:Name="motywPicker"
+                Grid.Row="1"
+                ItemsSource="{Binding Motywy}"
+                SelectedIndexChanged="motywPicker_SelectedIndexChanged"
+                FontSize="{StaticResource fontsize}" />
+
+
+                    <!-- NOWY UŻYTKOWNIK -->
+                    <Label x:Name="newUserlb"
+               Grid.Row="2"
+               Text="Dodaj nowego użytkownika"
+               TextColor="{DynamicResource FontColor}"
+               FontSize="{StaticResource fontsize}"
+               Margin="10,20,10,0"/>
+
+                    <Entry x:Name="newUser"
+               Grid.Row="3"
+               Placeholder="Podaj imię i nazwisko"
+               TextColor="{DynamicResource FontColor}"
+               BackgroundColor="{DynamicResource TransparentBackground}"
+               FontSize="{StaticResource fontsize}"/>
+
+                    <Entry x:Name="newUserLogin"
+               Grid.Row="4"
+               Placeholder="Podaj login domenowy"
+               TextColor="{DynamicResource FontColor}"
+               BackgroundColor="{DynamicResource TransparentBackground}"
+               FontSize="{StaticResource fontsize}"/>
+
+                    <Entry x:Name="newUserPass"
+               Grid.Row="5"
+               IsPassword="True"
+               Placeholder="Podaj hasło (opcjonalnie)"
+               TextColor="{DynamicResource FontColor}"
+               BackgroundColor="{DynamicResource TransparentBackground}"
+               FontSize="{StaticResource fontsize}"/>
+
+                    <Button x:Name="addNewUserBtn"
+                Grid.Row="6"
+                Text="Dodaj użytkownika"
+                TextColor="{DynamicResource FontColor}"
+                FontSize="{StaticResource fontsize}"
+                Clicked="addNewUserBtn_Clicked"/>
+
+
+                    <!-- USUWANIE UŻYTKOWNIKA -->
+                    <Label x:Name="deleteUserlb"
+               Grid.Row="7"
+               Text="Usuń użytkownika"
+               TextColor="{DynamicResource FontColor}"
+               FontSize="{StaticResource fontsize}"
+               Margin="10,20,10,0"/>
+
+                    <Picker x:Name="deleteUser"
+                Grid.Row="8"
+                ItemsSource="{Binding nauList}"
+                TextColor="{DynamicResource FontColor}"
+                BackgroundColor="{DynamicResource TransparentBackground}"
+                FontSize="{StaticResource fontsize}" />
+
+                    <Button x:Name="deleteUserBtn"
+                Grid.Row="9"
+                Text="Usuń użytkownika"
+                TextColor="{DynamicResource FontColor}"
+                FontSize="{StaticResource fontsize}"
+                Clicked="deleteUserBtn_Clicked"/>
+
+
+                    <!-- REZERWACJE CYKLICZNE -->
+                    <Label x:Name="lbReservationCircled"
+               Grid.Row="10"
+               Text="Rezerwacje cykliczne"
+               TextColor="{DynamicResource FontColor}"
+               FontSize="{StaticResource fontsize}"
+               HorizontalOptions="Center"
+               Margin="10,20,10,0"/>
+
+                    <Label x:Name="lbReservationCircledSince"
+               Grid.Row="11"
+               Text="Od:"
+               TextColor="{DynamicResource FontColor}"
+               FontSize="{StaticResource fontsize}" />
+
+                    <DatePicker x:Name="startDate"
+                    Grid.Row="12"
+                    FontSize="{StaticResource fontsize}"/>
+
+                    <Label x:Name="lbReservationCircledTo"
+               Grid.Row="13"
+               Text="Do:"
+               TextColor="{DynamicResource FontColor}"
+               FontSize="{StaticResource fontsize}" />
+
+                    <DatePicker x:Name="endDate"
+                    Grid.Row="14"
+                    FontSize="{StaticResource fontsize}"/>
+
+
+                    <!-- LEKCJA / TEMAT -->
+                    <Label x:Name="lbLession"
+               Grid.Row="15"
+               Text="Lekcja"
+               TextColor="{DynamicResource FontColor}"
+               FontSize="{StaticResource fontsize}" />
+
+                    <Picker x:Name="lession"
+                Grid.Row="16"
+                FontSize="{StaticResource fontsize}">
+                        <Picker.Items>
+                            <x:String>1</x:String>
+                            <x:String>2</x:String>
+                            <x:String>3</x:String>
+                            <x:String>4</x:String>
+                            <x:String>5</x:String>
+                            <x:String>6</x:String>
+                            <x:String>7</x:String>
+                            <x:String>8</x:String>
+                            <x:String>9</x:String>
+                            <x:String>10</x:String>
+                        </Picker.Items>
+                    </Picker>
+
+
+                    <Label x:Name="lbTopic"
+               Grid.Row="17"
+               Text="Temat"
+               TextColor="{DynamicResource FontColor}"
+               FontSize="{StaticResource fontsize}" />
+
+                    <Picker x:Name="topicPicker"
+                Grid.Row="18"
+                FontSize="{StaticResource fontsize}">
+                        <Picker.Items>
+                            <x:String>Sprawdzian</x:String>
+                            <x:String>Próba do wydarzenia</x:String>
+                            <x:String>Lekcja</x:String>
+                            <x:String>Wynajem</x:String>
+                        </Picker.Items>
+                    </Picker>
+
+
+                    <!-- NAUCZYCIEL -->
+                    <Label x:Name="lbNau"
+               Grid.Row="19"
+               Text="Nauczyciel"
+               TextColor="{DynamicResource FontColor}"
+               FontSize="{StaticResource fontsize}" />
+
+                    <Picker x:Name="nauPicker"
+                Grid.Row="20"
+                ItemsSource="{Binding nauList}"
+                FontSize="{StaticResource fontsize}" />
+
+
+                    <!-- OPERACJE REZERWACJI -->
+                    <Button x:Name="reservationsAdd"
+                Grid.Row="21"
+                Text="Dodaj rezerwację"
+                TextColor="{DynamicResource FontColor}"
+                FontSize="{StaticResource fontsize}"
+                Clicked="reservationsAdd_Clicked" />
+
+                    <Button x:Name="reservationsDelete"
+                Grid.Row="22"
+                Text="Usuń rezerwację"
+                TextColor="{DynamicResource FontColor}"
+                FontSize="{StaticResource fontsize}"
+                Clicked="reservationsDelete_Clicked" />
+
+
+                    <!-- SQL -->
+                    <Label x:Name="lbsql"
+               Grid.Row="23"
+               Text="SQL"
+               TextColor="{DynamicResource FontColor}"
+               FontSize="{StaticResource fontsize}" />
+
+                    <Entry x:Name="sqlEntry"
+               Grid.Row="24"
+               Placeholder="Wpisz polecenie SQL"
+               BackgroundColor="{DynamicResource TransparentBackground}"
+               TextColor="{DynamicResource FontColor}"
+               FontSize="{StaticResource fontsize}" />
+
+                    <Button x:Name="executeSQL"
+                Grid.Row="25"
+                Text="Wykonaj polecenie"
+                TextColor="{DynamicResource FontColor}"
+                FontSize="{StaticResource fontsize}"
+                Clicked="executeSQL_Clicked" />
+
+                </Grid>
+            </StackLayout>
+
+        </ScrollView>
+    </ContentPage.Content>
+</ContentPage>
